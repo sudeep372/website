@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <title>Series - Movie Site</title>
+    <link rel="stylesheet" href="style.css" />
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background-color: #111;
+            color: #fff;
+        }
+
+        /* nav {
+            display: flex;
+            background-color: #222;
+            padding: 10px 20px;
+        }
+
+        nav a {
+            color: #fff;
+            text-decoration: none;
+            margin-right: 20px;
+            font-weight: bold;
+        }
+
+        nav a:hover {
+            color: lightsteelblue;
+        } */
+        header nav {
+            width: 100%;
+            height: 10%;
+            /* border: 1px solid whitesmoke; */
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0px 5px;
+        }
+
+        header nav .logo {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        header nav .logo ul {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            list-style: none;
+        }
+
+        header nav .logo ul li {
+            padding: 3px 15px;
+        }
+
+        header nav .logo ul li a {
+            text-decoration: none;
+            color: white;
+            font-size: 15px;
+            font-weight: bold;
+            transition: .3s linear;
+        }
+
+        header nav .logo ul li a:hover {
+            color: aquamarine;
+        }
+
+
+        .container {
+            display: flex;
+            padding: 20px;
+        }
+
+        .sidebar {
+            width: 25%;
+            border-right: 1px solid #333;
+            padding-right: 20px;
+        }
+
+        .main-content {
+            width: 75%;
+            padding-left: 20px;
+        }
+
+        h1,
+        h2 {
+            color: white;
+        }
+
+        button {
+            padding: 10px 20px;
+            margin: 10px 5px;
+            background-color: lightsteelblue;
+            color: #fff;
+            border: none;
+            cursor: pointer;
+        }
+
+        .movie-list img {
+            display: flex;
+            width: 60%;
+            margin-bottom: 10px;
+            border-radius: 8px;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- <nav>
+        <a href="home.html">Home</a>
+        <a href="series.html">Series</a>
+        <a href="movies.html">Movies</a>
+        <a href="#">Kids</a>
+    </nav> -->
+    <header>
+        <nav>
+            <div class="logo">
+                <h1 class="head">MovieZone</h1>
+                <!-- <img src="log.png" alt=""> -->
+                <ul>
+                    <li><a href="home.html">Home</a></li>
+                    <li><a href="series.html">Series</a></li>
+                    <li><a href="movies.html">Movies</a></li>
+                    <li><a href="a">Kids</a></li>
+                    <li><a href="a">TV Show</a></li>
+                </ul>
+            </div>
+            <div class="search">
+                <input type="text" placeholder="search..." id="search_input">
+                <div class="searching"></div>
+            </div>
+        </nav>
+    </header>
+    <div class="container">
+        <div class="sidebar">
+            <h2>Popular Series</h2>
+            <div id="popular-series" class="movie-list"></div>
+        </div>
+
+        <div class="main-content">
+            <h1 id="series-title">Stranger Things</h1>
+            <p id="series-description">
+                Stranger Things is an American science fiction horror drama television series created by the Duffer
+                Brothers.
+            </p>
+            <p><strong>Year:</strong> 2022 &nbsp; | &nbsp; <strong>IMDb:</strong> 8.7</p>
+            <a href="https://www.youtube.com/watch?v=iKZyYdwS3Wg"><button onclick="watchSeries()">Watch</button></a>
+            <button onclick="downloadSeries()">Download</button>
+            <br><br><br><br>
+            <h1 id="series-title">Brave</h1>
+            <p id="series-description">
+                Stranger Things is an American science fiction horror drama television series created by the Duffer
+                Brothers.
+            </p>
+            <p><strong>Year:</strong> 2023 &nbsp; | &nbsp; <strong>IMDb:</strong> 8.7</p>
+            <button onclick="watchSeries()">Watch</button>
+            <button onclick="downloadSeries()">Download</button>
+            <br><br><br><br>
+            <h1 id="series-title">X-MEN</h1>
+            <p id="series-description">
+                Stranger Things is an American science fiction horror drama television series created by the Duffer
+                Brothers.
+            </p>
+            <p><strong>Year:</strong> 2023 &nbsp; | &nbsp; <strong>IMDb:</strong> 8.7</p>
+            <button onclick="watchSeries()">Watch</button>
+            <button onclick="downloadSeries()">Download</button>
+            <br><br><br><br>
+            <h1 id="series-title">HORROR</h1>
+            <p id="series-description">
+                Stranger Things is an American science fiction horror drama television series created by the Duffer
+                Brothers.
+            </p>
+            <p><strong>Year:</strong> 2023 &nbsp; | &nbsp; <strong>IMDb:</strong> 8.7</p>
+            <button onclick="watchSeries()">Watch</button>
+            <button onclick="downloadSeries()">Download</button>
+        </div>
+    </div>
+
+    <script>
+        const popularSeries = [
+            "3.jpg", // Stranger Things
+            "4.jpg", // Loki
+            "8.jpg", // Mandalorian
+            "7.jpg", // Breaking Bad
+        ];
+
+        const seriesContainer = document.getElementById("popular-series");
+
+        popularSeries.forEach((imgUrl) => {
+            const img = document.createElement("img");
+            img.src = imgUrl;
+            seriesContainer.appendChild(img);
+        });
+
+        function watchSeries() {
+            alert("Now playing: Stranger Things");
+        }
+
+        function downloadSeries() {
+            alert("Downloading Stranger Things...");
+        }
+    </script>
+</body>
+
+</html>

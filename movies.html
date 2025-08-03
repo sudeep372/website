@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MovieZone</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
+    <script nomodule src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>
+    <!-- Chosen Palette: Dark Theme with Red Accents -->
+    <!-- Application Structure Plan: The application uses a single-page, top-down structure common for landing pages. It starts with a fixed navigation header, followed by a full-viewport hero section to immediately engage the user with the featured content. Below this, a horizontally scrolling carousel encourages content discovery. A fixed footer visually representing a player bar completes the streaming service aesthetic. This structure was chosen because it's highly intuitive, guides the user naturally from featured content to broader discovery, and is easily adaptable for responsiveness on all devices. Interactions are focused on mobile navigation and a search bar toggle to maintain a clean UI. -->
+    <!-- Visualization & Content Choices: Report Info: Hero movie display -> Goal: Inform/Engage -> Presentation: Large background image with text overlay -> Interaction: None, static display -> Justification: Creates an immediate, high-impact focal point for the user. Report Info: Upcoming movie list -> Goal: Organize/Compare -> Presentation: Horizontally scrolling cards -> Interaction: CSS-based scroll-snap -> Justification: Allows users to browse a large amount of content in a compact space without overwhelming the UI. This CSS-native approach is more performant than a JS-based slider. Report Info: Navigation/Search -> Goal: Navigate/Find -> Presentation: Header links/icons -> Interaction: JS toggle for mobile menu and search bar -> Justification: Standard, user-friendly patterns for site navigation and search functionality. -->
+    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #0B0F19;
+            color: #E5E7EB;
+        }
+
+        header nav .logo ul {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            list-style: none;
+        }
+
+        header nav .logo ul li {
+            padding: 3px 15px;
+        }
+
+        header nav .logo ul li a {
+            text-decoration: none;
+            color: white;
+            font-size: 15px;
+            font-weight: bold;
+            transition: .3s linear;
+        }
+
+        header nav .logo ul li a:hover {
+            color: aquamarine;
+        }
+
+        .head {
+            color: whitesmoke;
+            font-size: 25px;
+
+        }
+
+        .logo img {
+            width: 20px;
+        }
+
+        .hero-bg {
+            background-image: linear-gradient(to right, rgba(11, 15, 25, 0.9) 20%, rgba(11, 15, 25, 0.5) 50%, rgba(11, 15, 25, 0.9) 100%), url('https://placehold.co/1920x1080/000000/FFFFFF?text=The+Little+Mermaid');
+            background-size: cover;
+            background-position: center;
+        }
+
+        .scroll-container {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+
+        .scroll-container::-webkit-scrollbar {
+            display: none;
+        }
+
+        .movie-card-bg {
+            background-size: cover;
+            background-position: center;
+        }
+
+        .active .mobile-menu {
+            transform: translateX(0);
+        }
+
+        .active .menu-overlay {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .search-active .search-overlay {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .search-active .search-modal {
+            transform: translateY(0);
+            opacity: 1;
+        }
+    </style>
+</head>
+
+<body class="scroll-container">
+
+    <div id="app-container" class="relative min-h-screen">
+
+        <header id="main-header"
+            class="fixed top-0 left-0 w-full z-50 transition-colors duration-300 bg-transparent py-4 px-4 md:px-8 lg:px-16">
+            <div class="container mx-auto flex justify-between items-center">
+                <div class="flex items-center space-x-8">
+                    <!-- <a href="#" class="head"><span
+                            class="text-red-600">MovieZone</span></a> -->
+                    <font>
+                        <h1 class="head"><b>MovieZone</b></h1>
+                        <!-- <img src="log.png" alt="" class="logo"> -->
+                    </font>
+                    <nav class="header">
+                        <div class="logo">
+                            <ul>
+                                <li><a href="home.html">Home</a>
+                                </li>
+                                <li><a href="series.html"
+                                        class="text-gray-300 hover:text-white transition-colors duration-200">Series</a>
+                                </li>
+                                <li><a href="movies.html" class="text-white font-semibold">Movies</a></li>
+                                <li><a href="a"
+                                        class="text-gray-300 hover:text-white transition-colors duration-200">Kids</a>
+                                </li>
+                                <li><a href="a" class="text-gray-300 hover:text-white transition-colors duration-200">TV
+                                        Show</a></li>
+                            </ul>
+                            <!-- <a href="home.html" class="text-gray-300 hover:text-white transition-colors duration-200">Home</a>
+                    <a href="#" class="text-white font-semibold">Movie</a>
+                    <a href="#" class="text-gray-300 hover:text-white transition-colors duration-200">TV Show</a>
+                    <a href="#" class="text-gray-300 hover:text-white transition-colors duration-200">Pricing</a> -->
+                        </div>
+                    </nav>
+                </div>
+                <div class="flex items-center space-x-4 md:space-x-6">
+                    <button id="search-btn"
+                        class="text-white text-xl md:text-2xl hover:text-red-500 transition-colors duration-200">
+                        <ion-icon name="search-outline"></ion-icon>
+                    </button>
+                    <a href="loginn.html"
+                        class="hidden md:block bg-gray-800/50 hover:bg-gray-700/70 text-white text-sm font-semibold px-4 py-2 rounded-lg transition-colors duration-200">Sign
+                        in</a>
+                    <button class="w-8 h-8 md:w-10 md:h-10 rounded-full overflow-hidden">
+                        <img src="https://placehold.co/40x40/FF0000/FFFFFF?text=U" alt="User Profile"
+                            class="w-full h-full object-cover">
+                    </button>
+                    <button id="menu-btn" class="lg:hidden text-white text-2xl">
+                        <ion-icon name="menu-outline"></ion-icon>
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <div id="mobile-nav" class="fixed top-0 right-0 h-full w-full z-50 pointer-events-none">
+            <div
+                class="menu-overlay absolute top-0 left-0 w-full h-full bg-black/60 opacity-0 pointer-events-none transition-opacity duration-300">
+            </div>
+            <nav
+                class="mobile-menu absolute top-0 right-0 h-full w-64 bg-[#10141f] shadow-lg transform translate-x-full transition-transform duration-300 p-8">
+                <div class="flex justify-between items-center mb-12">
+                    <a href="#" class="text-2xl font-extrabold text-white">i<span class="text-red-600">MOVIES</span></a>
+                    <button id="close-menu-btn" class="text-white text-3xl">
+                        <ion-icon name="close-outline"></ion-icon>
+                    </button>
+                </div>
+                <div class="flex flex-col space-y-6">
+                    <a href="#" class="text-gray-300 hover:text-white transition-colors duration-200 text-lg">Home</a>
+                    <a href="#" class="text-white font-semibold text-lg">Movie</a>
+                    <a href="#" class="text-gray-300 hover:text-white transition-colors duration-200 text-lg">TV
+                        Show</a>
+                    <a href="#"
+                        class="text-gray-300 hover:text-white transition-colors duration-200 text-lg">Pricing</a>
+                    <a href="#"
+                        class="mt-4 bg-red-600 hover:bg-red-700 text-white text-center font-semibold px-4 py-2 rounded-lg transition-colors duration-200">Sign
+                        in</a>
+                </div>
+            </nav>
+        </div>
+
+        <div id="search-container" class="fixed top-0 left-0 w-full h-full z-50 pointer-events-none">
+            <div
+                class="search-overlay absolute top-0 left-0 w-full h-full bg-black/80 opacity-0 pointer-events-none transition-opacity duration-300">
+            </div>
+            <div
+                class="search-modal absolute top-1/4 left-1/2 w-11/12 max-w-2xl -translate-x-1/2 -translate-y-full opacity-0 transition-all duration-300">
+                <div class="relative">
+                    <input type="text" placeholder="Search for movies, TV shows..."
+                        class="w-full bg-gray-800/90 border border-gray-700 text-white placeholder-gray-400 rounded-lg py-3 px-5 pr-12 focus:outline-none focus:ring-2 focus:ring-red-500">
+                    <button class="absolute top-1/2 right-4 -translate-y-1/2 text-white text-2xl">
+                        <ion-icon name="search-outline"></ion-icon>
+                    </button>
+                </div>
+                <button id="close-search-btn"
+                    class="absolute -top-4 -right-4 text-white bg-gray-800 rounded-full p-1 text-2xl">
+                    <ion-icon name="close-outline"></ion-icon>
+                </button>
+            </div>
+        </div>
+
+        <main class="pb-24">
+            <section class="hero-bg h-screen flex items-center">
+                <div class="container mx-auto px-4 md:px-8 lg:px-16 text-white">
+                    <div class="max-w-xl">
+                        <p class="text-red-500 font-bold tracking-widest uppercase">Movie</p>
+                        <h1 class="text-4xl md:text-5xl lg:text-6xl font-extrabold my-4 leading-tight">The Little
+                            Mermaid</h1>
+                        <div class="flex items-center space-x-4 text-gray-300 text-sm mb-6">
+                            <span>2023</span>
+                            <span class="w-1 h-1 bg-gray-500 rounded-full"></span>
+                            <span>135 min</span>
+                            <span class="w-1 h-1 bg-gray-500 rounded-full"></span>
+                            <span class="border border-gray-500 rounded px-1.5 py-0.5">Romance</span>
+                        </div>
+                        <p class="text-gray-300 leading-relaxed mb-8">
+                            This section introduces the featured movie, providing a captivating visual and key
+                            information to draw the user in immediately. The goal is to present the primary content in
+                            an engaging way that encourages further action.
+                        </p>
+                        <div class="flex items-center space-x-4">
+                            <a href="https://www.youtube.com/watch?v=O1dfTzpfXdo"
+                                class="bg-red-600 hover:bg-red-700 text-white font-bold py-3 px-8 rounded-full transition-transform duration-200 hover:scale-105 flex items-center space-x-2">
+                                <ion-icon name="play-circle-outline" class="text-2xl"></ion-icon>
+                                <span>WATCH NOW</span>
+                            </a>
+                            <a href="#"
+                                class="bg-gray-700/50 hover:bg-gray-600/70 text-white font-bold py-3 px-8 rounded-full transition-transform duration-200 hover:scale-105 flex items-center space-x-2">
+                                <ion-icon name="add-circle-outline" class="text-2xl"></ion-icon>
+                                <span>MY LIST</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="py-12 md:py-16">
+                <div class="container mx-auto px-4 md:px-8 lg:px-16">
+                    <h2 class="text-2xl md:text-3xl font-bold text-white mb-6">Upcoming Movies</h2>
+                    <p class="text-gray-400 max-w-3xl mb-8">
+                        Explore our curated list of upcoming movies. This interactive carousel allows you to browse
+                        through a variety of titles. The horizontal scroll is powered by native CSS for a smooth and
+                        performant experience on any device. Click and drag or use your trackpad to discover what's
+                        coming next.
+                    </p>
+                    <div class="scroll-container flex overflow-x-auto space-x-4 md:space-x-6 pb-4"
+                        style="scroll-snap-type: x mandatory;">
+
+                        <div class="flex-shrink-0 w-48 md:w-56 rounded-lg overflow-hidden transition-transform duration-300 hover:scale-105 hover:shadow-2xl hover:shadow-red-900/20"
+                            style="scroll-snap-align: start;">
+                            <div class="movie-card-bg h-64 md:h-72 w-full relative"
+                                style="background-image: url('https://placehold.co/300x450/1a1a1a/ffffff?text=Jaws')">
+                                <div class="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent"></div>
+                                <div class="absolute bottom-0 left-0 p-4">
+                                    <h3 class="font-bold text-white">Jaws</h3>
+                                    <div class="flex items-center text-xs text-gray-300 mt-1">
+                                        <ion-icon name="star" class="text-yellow-400 mr-1"></ion-icon>
+                                        <span>9.1</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="flex-shrink-0 w-48 md:w-56 rounded-lg overflow-hidden transition-transform duration-300 hover:scale-105 hover:shadow-2xl hover:shadow-red-900/20"
+                            style="scroll-snap-align: start;">
+                            <div class="movie-card-bg h-64 md:h-72 w-full relative"
+                                style="background-image: url('https://placehold.co/300x450/1a1a1a/ffffff?text=The+Tank')">
+                                <div class="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent"></div>
+                                <div class="absolute bottom-0 left-0 p-4">
+                                    <h3 class="font-bold text-white">The Tank</h3>
+                                    <div class="flex items-center text-xs text-gray-300 mt-1">
+                                        <ion-icon name="star" class="text-yellow-400 mr-1"></ion-icon>
+                                        <span>8.5</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="flex-shrink-0 w-48 md:w-56 rounded-lg overflow-hidden transition-transform duration-300 hover:scale-105 hover:shadow-2xl hover:shadow-red-900/20"
+                            style="scroll-snap-align: start;">
+                            <div class="movie-card-bg h-64 md:h-72 w-full relative"
+                                style="background-image: url('https://placehold.co/300x450/1a1a1a/ffffff?text=Dune')">
+                                <div class="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent"></div>
+                                <div class="absolute bottom-0 left-0 p-4">
+                                    <h3 class="font-bold text-white">Dune</h3>
+                                    <div class="flex items-center text-xs text-gray-300 mt-1">
+                                        <ion-icon name="star" class="text-yellow-400 mr-1"></ion-icon>
+                                        <span>9.5</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="flex-shrink-0 w-48 md:w-56 rounded-lg overflow-hidden transition-transform duration-300 hover:scale-105 hover:shadow-2xl hover:shadow-red-900/20"
+                            style="scroll-snap-align: start;">
+                            <div class="movie-card-bg h-64 md:h-72 w-full relative"
+                                style="background-image: url('https://placehold.co/300x450/1a1a1a/ffffff?text=Inception')">
+                                <div class="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent"></div>
+                                <div class="absolute bottom-0 left-0 p-4">
+                                    <h3 class="font-bold text-white">Inception</h3>
+                                    <div class="flex items-center text-xs text-gray-300 mt-1">
+                                        <ion-icon name="star" class="text-yellow-400 mr-1"></ion-icon>
+                                        <span>9.8</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="flex-shrink-0 w-48 md:w-56 rounded-lg overflow-hidden transition-transform duration-300 hover:scale-105 hover:shadow-2xl hover:shadow-red-900/20"
+                            style="scroll-snap-align: start;">
+                            <div class="movie-card-bg h-64 md:h-72 w-full relative"
+                                style="background-image: url('https://placehold.co/300x450/1a1a1a/ffffff?text=Interstellar')">
+                                <div class="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent"></div>
+                                <div class="absolute bottom-0 left-0 p-4">
+                                    <h3 class="font-bold text-white">Interstellar</h3>
+                                    <div class="flex items-center text-xs text-gray-300 mt-1">
+                                        <ion-icon name="star" class="text-yellow-400 mr-1"></ion-icon>
+                                        <span>9.7</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="flex-shrink-0 w-48 md:w-56 rounded-lg overflow-hidden transition-transform duration-300 hover:scale-105 hover:shadow-2xl hover:shadow-red-900/20"
+                            style="scroll-snap-align: start;">
+                            <div class="movie-card-bg h-64 md:h-72 w-full relative"
+                                style="background-image: url('https://placehold.co/300x450/1a1a1a/ffffff?text=The+Matrix')">
+                                <div class="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent"></div>
+                                <div class="absolute bottom-0 left-0 p-4">
+                                    <h3 class="font-bold text-white">The Matrix</h3>
+                                    <div class="flex items-center text-xs text-gray-300 mt-1">
+                                        <ion-icon name="star" class="text-yellow-400 mr-1"></ion-icon>
+                                        <span>9.6</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <footer class="fixed bottom-0 left-0 w-full bg-black/80 backdrop-blur-sm z-40 border-t border-gray-800">
+            <div class="container mx-auto px-4 md:px-8 lg:px-16 py-2">
+                <div class="w-full h-2 bg-gray-700 rounded-full mb-2">
+                    <div class="w-1/4 h-full bg-red-600 rounded-full relative">
+                        <div
+                            class="absolute right-0 top-1/2 -translate-y-1/2 translate-x-1/2 w-4 h-4 bg-white rounded-full border-2 border-red-600">
+                        </div>
+                    </div>
+                </div>
+                <div class="flex justify-between items-center text-white">
+                    <div class="flex items-center space-x-4">
+                        <button class="text-2xl hover:text-red-500 transition-colors duration-200"><ion-icon
+                                name="play-skip-back-outline"></ion-icon></button>
+                        <button class="text-4xl hover:text-red-500 transition-colors duration-200"><ion-icon
+                                name="play-circle-outline"></ion-icon></button>
+                        <button class="text-2xl hover:text-red-500 transition-colors duration-200"><ion-icon
+                                name="play-skip-forward-outline"></ion-icon></button>
+                        <span class="text-xs text-gray-400">0:43 / 36:38</span>
+                    </div>
+                    <div class="flex items-center space-x-4">
+                        <button class="text-xl hover:text-red-500 transition-colors duration-200"><ion-icon
+                                name="volume-medium-outline"></ion-icon></button>
+                        <button class="text-xl hover:text-red-500 transition-colors duration-200"><ion-icon
+                                name="settings-outline"></ion-icon></button>
+                        <button class="text-xl hover:text-red-500 transition-colors duration-200"><ion-icon
+                                name="scan-outline"></ion-icon></button>
+                    </div>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const header = document.getElementById('main-header');
+            const mobileNav = document.getElementById('mobile-nav');
+            const menuBtn = document.getElementById('menu-btn');
+            const closeMenuBtn = document.getElementById('close-menu-btn');
+        })
+    </script>
+</body>
+
+</html>
